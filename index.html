@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Learn2Earn learning, rewards, market and freelance demo platform." />
+  <meta name="theme-color" content="#0F375B" />
+  <title>Learn2Earn | Learn. Grow. Earn.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Roboto:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <link rel="icon" href="logo.jpg" type="image/jpeg" />
+</head>
+<body class="light">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="Toggle sidebar">
+          <span class="burger" aria-hidden="true"></span>
+        </button>
+
+        <a class="brand" href="#/dashboard" aria-label="Learn2Earn dashboard">
+          <span class="brand-logo-wrap">
+            <img class="brand-logo" src="./logo.jpg" alt="Learn2Earn logo" onerror="this.style.display='none'" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Learn<span class="brand-two">2</span>Earn</span>
+            <span class="brand-sub">Learn • Build • Earn</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="topbar-center">
+        <div class="coins-pill" title="Your coins balance">
+          <span class="coin-icon" aria-hidden="true">◆</span>
+          <span class="coins-copy">
+            <span class="coins-label">Available coins</span>
+            <strong class="coins-value" id="coinsValue">0</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="change-color" id="themeToggle" type="button" aria-label="Change color theme">
+          <span class="theme-icon" aria-hidden="true">☼</span>
+          <span class="label">Dark</span>
+        </button>
+
+        <div class="profile">
+          <button class="profile-btn" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" aria-hidden="true">M</span>
+            <span class="profile-copy">
+              <span class="profile-greeting">Welcome back</span>
+              <span class="profile-name" id="profileName">Mohamed</span>
+            </span>
+            <span class="caret" aria-hidden="true"></span>
+          </button>
+
+          <div class="profile-menu" id="profileMenu" role="menu" aria-label="Profile menu">
+            <button class="menu-item" type="button" data-action="myAccount">My Account</button>
+            <button class="menu-item" type="button" data-action="myLevel">My Level</button>
+            <button class="menu-item" type="button" data-action="myCoins">My Coins</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-intro">
+          <span class="eyebrow">Your workspace</span>
+          <strong>Keep moving forward</strong>
+        </div>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="side-link active" href="#/dashboard" data-route="dashboard">
+            <span class="side-icon">⌂</span><span class="side-label">Dashboard</span>
+          </a>
+          <a class="side-link" href="#/learning" data-route="learning">
+            <span class="side-icon">▷</span><span class="side-label">Learning</span>
+          </a>
+          <a class="side-link" href="#/courses" data-route="courses">
+            <span class="side-icon">▤</span><span class="side-label">Courses</span>
+          </a>
+          <a class="side-link" href="#/quizzes" data-route="quizzes">
+            <span class="side-icon">✓</span><span class="side-label">Quizzes</span>
+          </a>
+          <a class="side-link" href="#/progress" data-route="progress">
+            <span class="side-icon">↗</span><span class="side-label">Progress</span>
+          </a>
+          <a class="side-link" href="#/market" data-route="market">
+            <span class="side-icon">◇</span><span class="side-label">Rewards Market</span>
+          </a>
+
+          <div class="side-divider"></div>
+
+          <a class="side-link highlight" href="#/freelance" data-route="freelance">
+            <span class="side-icon">✦</span><span class="side-label">Freelance Hub</span>
+          </a>
+          <a class="side-link" href="#/settings" data-route="settings">
+            <span class="side-icon">⚙</span><span class="side-label">Settings</span>
+          </a>
+        </nav>
+
+        <div class="side-footer">
+          <div class="level-ring" aria-hidden="true">
+            <span id="levelValue">0</span><small>%</small>
+          </div>
+          <div class="side-footer-copy">
+            <span class="mini-label">Current track</span>
+            <strong class="mini-value" id="trackValue">Full Stack</strong>
+            <span class="mini-hint">Freelance unlocks at 60%</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" id="main" tabindex="-1">
+        <!-- Routes render here -->
+      </main>
+    </div>
+
+    <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal" id="modal">
+        <div class="modal-head">
+          <div class="modal-title" id="modalTitle">Title</div>
+          <button class="icon-btn" id="modalClose" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-foot" id="modalFoot"></div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <button class="fl-bot-btn" id="chatToggle" type="button" aria-label="Open Learn2Earn assistant" aria-expanded="false">
+    <span class="bot-face" aria-hidden="true">
+      <span class="bot-antenna"></span>
+      <span class="bot-eyes"><span class="eye"></span><span class="eye"></span></span>
+      <span class="bot-mouth"></span>
+    </span>
+  </button>
+
+  <section class="fl-chat-window hidden" id="chatWindow" role="dialog" aria-modal="false" aria-label="Learn2Earn chat">
+    <div class="fl-chat-header">
+      <div class="fl-chat-title">
+        <div class="fl-chat-avatar" aria-hidden="true">2</div>
+        <div>
+          <div class="fl-chat-name">Learn2Earn Assistant</div>
+          <div class="fl-chat-sub"><span class="online-dot"></span> Ready to help</div>
+        </div>
+      </div>
+      <button class="fl-chat-close" id="chatClose" type="button" aria-label="Close chat">✕</button>
+    </div>
+
+    <div class="fl-chat-body" id="chatBody"></div>
+
+    <div class="fl-chat-suggestions" id="chatSuggestions">
+      <button class="fl-chip" type="button" data-say="How do I unlock CSS?">Unlock CSS</button>
+      <button class="fl-chip" type="button" data-say="How can I earn more coins?">Earn coins</button>
+      <button class="fl-chip" type="button" data-say="What is my current level?">My level</button>
+    </div>
+
+    <form class="fl-chat-input" id="chatForm">
+      <input id="chatText" type="text" placeholder="Ask anything about your journey..." autocomplete="off" maxlength="500" />
+      <button class="fl-send" type="submit" aria-label="Send message">➜</button>
+    </form>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

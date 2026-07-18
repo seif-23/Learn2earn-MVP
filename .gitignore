@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+gemini_demo.py
+gemini_demo (1).py
+
